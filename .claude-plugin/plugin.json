@@ -1,0 +1,24 @@
+{
+  "name": "coding-with-files",
+  "version": "1.0.0",
+  "description": "Agentic coding workflow with persistent markdown files for implementation planning, progress tracking, and build verification. Follows the Plan-Code-Build-Test SDLC loop with file-based working memory. Designed for ROS/catkin projects but adaptable to any build system.",
+  "author": {
+    "name": "yaodongC",
+    "url": "https://github.com/yaodongC/coding-with-files"
+  },
+  "repository": "https://github.com/yaodongC/coding-with-files",
+  "license": "MIT",
+  "keywords": [
+    "coding",
+    "workflow",
+    "sdlc",
+    "ros",
+    "catkin",
+    "build",
+    "verification",
+    "planning",
+    "markdown",
+    "context-engineering",
+    "task-management"
+  ]
+}

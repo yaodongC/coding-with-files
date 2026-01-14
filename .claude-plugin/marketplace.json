@@ -1,0 +1,15 @@
+{
+  "name": "coding-with-files",
+  "owner": {
+    "name": "Lucas",
+    "url": "https://github.com/yaodongC/coding-with-files"
+  },
+  "plugins": [
+    {
+      "name": "coding-with-files",
+      "source": "./",
+      "description": "Agentic coding workflow with persistent markdown files for implementation planning, progress tracking, and build verification.",
+      "version": "1.0.0"
+    }
+  ]
+}
