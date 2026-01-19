@@ -1,7 +1,7 @@
 #!/bin/bash
 # Verify build status before stopping
 # Exit 0 if build passed, exit 1 if issues detected
-# Used by Stop hook to ensure task completion
+# Use as a manual checklist to ensure task completion
 #
 # Checks:
 #   1. implementation_plan.md exists and has completed phases

@@ -35,10 +35,10 @@ Phase 1
 
 ### [Component Name]
 
-#### [MODIFY] [file.cpp](file:///path/to/file.cpp)
+#### [MODIFY] [file.cpp](path/to/file.cpp)
 - [ ] [Description of specific change]
 
-#### [NEW] [new_file.cpp](file:///path/to/new_file.cpp)
+#### [NEW] [new_file.cpp](path/to/new_file.cpp)
 - [ ] [Description of purpose]
 
 ## Key Questions

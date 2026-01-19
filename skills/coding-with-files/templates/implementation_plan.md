@@ -37,16 +37,16 @@ Phase 1
   WHY: Organizing by component makes changes easier to review and understand.
 -->
 
-#### [MODIFY] [file basename](file:///absolute/path/to/file.cpp)
+#### [MODIFY] [file basename](path/to/file.cpp)
 - [ ] [Description of specific change]
 - [ ] [Description of specific change]
 
-#### [NEW] [file basename](file:///absolute/path/to/new_file.cpp)
+#### [NEW] [file basename](path/to/new_file.cpp)
 - [ ] [Description of purpose]
 
 ### [Component Name, e.g., Documentation]
 
-#### [MODIFY] [README.md](file:///absolute/path/to/README.md)
+#### [MODIFY] [README.md](path/to/README.md)
 - [ ] Update documentation to reflect new changes
 
 ## Key Questions

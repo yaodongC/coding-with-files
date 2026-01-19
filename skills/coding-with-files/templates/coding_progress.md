@@ -20,7 +20,7 @@
   WHAT: Initial planning phase - understand requirements, create plan.
   WHY: "Measure twice, cut once" - planning prevents wasted effort.
 -->
-- [ ] Read and understand project context (CLAUDE.md, README)
+- [ ] Read and understand project context (AGENTS.md, README)
 - [ ] Create `implementation_plan.md` with detailed file changes
 - [ ] **User Review**: Get approval on Implementation Plan (if significant changes)
 

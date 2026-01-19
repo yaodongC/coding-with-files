@@ -2,27 +2,33 @@
 
 > **Work like a professional developer** — Use persistent markdown files for implementation planning, progress tracking, and build verification.
 
-A Claude Code plugin that implements the **Plan-Code-Build-Test** SDLC loop with file-based working memory. Inspired by the [planning-with-files](https://github.com/OthmanAdi/planning-with-files) skill and adapted for coding workflows, especially ROS/catkin projects.
+A Codex skill that implements the **Plan-Code-Build-Test** SDLC loop with file-based working memory. Inspired by the [planning-with-files](https://github.com/OthmanAdi/planning-with-files) skill and adapted for coding workflows, especially ROS/catkin projects.
 
-## Quick Install
+## Quick Install (Codex, official)
+
+Use the official `skill-installer`:
 
 ```bash
-/plugin marketplace add yaodongC/coding-with-files
-/plugin install coding-with-files@coding-with-files
+~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo yaodongC/coding-with-files \
+  --path skills/coding-with-files \
+  --ref codex
 ```
+
+Restart Codex after installation to pick up the new skill.
 
 ## Why This Skill?
 
-Claude Code (and most AI agents) suffer from:
+Codex (and most AI agents) can suffer from:
 
 - **Open-loop coding** — Making changes without verifying they compile
-- **Forgotten goals** — After 50+ tool calls, original requirements get lost
+- **Forgotten goals** — After many tool calls, original requirements get lost
 - **Repeated mistakes** — Build errors not tracked, same fixes attempted multiple times
 - **Context stuffing** — Everything crammed into context instead of stored
 
 ## The Solution: 3-File Pattern + Build Verification
 
-For every coding task, create THREE files:
+For every coding task, create THREE files in your project:
 
 ```
 implementation_plan.md  → Goals, file changes, decisions
@@ -54,17 +60,14 @@ Plan → Code → Build → Test → (loop until done)
 | Build | Run `catkin build` | Did it compile? |
 | Verify | Run tests, dry run | Does it work? |
 
-## Usage
+## Usage (Codex)
 
-Once installed, Claude will automatically:
-
-1. **Create `implementation_plan.md`** before starting coding tasks
-2. **Re-read plan** before editing files (via PreToolUse hook)
-3. **Remind you** to update progress after file writes (via PostToolUse hook)
-4. **Verify build** before stopping (via Stop hook)
-5. **Log all errors** for future reference
-
-Or invoke manually with `/coding-with-files`.
+1. Install the skill with the official skill-installer
+2. In your Codex prompt, mention `coding-with-files` or ask for multi-file coding work
+3. Initialize the planning files in your project directory:
+   - Run `~/.codex/skills/coding-with-files/scripts/init-session.sh <feature-name>`
+   - Or copy templates from `~/.codex/skills/coding-with-files/templates/`
+4. Keep `implementation_plan.md`, `coding_progress.md`, and `build_log.md` up to date
 
 ## Key Rules
 
@@ -78,8 +81,6 @@ Or invoke manually with `/coding-with-files`.
 
 ```
 coding-with-files/
-├── .claude-plugin/
-│   └── plugin.json          # Plugin manifest
 ├── skills/
 │   └── coding-with-files/
 │       ├── SKILL.md         # Main skill definition

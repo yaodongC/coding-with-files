@@ -1,36 +1,6 @@
 ---
 name: coding-with-files
-version: "1.0.0"
-description: Implements agentic coding workflow with file-based planning. Creates implementation_plan.md, coding_progress.md, and build_log.md. Use when starting coding tasks, implementing features, fixing bugs, or any development work requiring >3 file changes.
-user-invocable: true
-allowed-tools:
-  - Read
-  - Write
-  - Edit
-  - Bash
-  - Glob
-  - Grep
-  - WebFetch
-  - WebSearch
-hooks:
-  SessionStart:
-    - hooks:
-        - type: command
-          command: "echo '[coding-with-files] Ready. Auto-activates for coding tasks, or invoke manually with /coding-with-files'"
-  PreToolUse:
-    - matcher: "Write|Edit|Bash"
-      hooks:
-        - type: command
-          command: "cat implementation_plan.md 2>/dev/null | head -40 || true"
-  PostToolUse:
-    - matcher: "Write|Edit"
-      hooks:
-        - type: command
-          command: "echo '[coding-with-files] File modified. Update coding_progress.md and verify build if C++/ROS code.'"
-  Stop:
-    - hooks:
-        - type: command
-          command: "${CLAUDE_PLUGIN_ROOT}/scripts/verify-build.sh"
+description: Agentic coding workflow using file-based planning (implementation_plan.md, coding_progress.md, build_log.md) with a Plan-Code-Build-Test loop and build/test verification; use for multi-file feature work, bug fixes, refactors, or any coding task where build verification is required.
 ---
 
 # Coding with Files
@@ -41,12 +11,12 @@ Work like a professional developer: Use persistent markdown files as your "worki
 
 When using this skill:
 
-- **Templates** are stored in the skill directory at `${CLAUDE_PLUGIN_ROOT}/templates/`
+- **Templates** are stored in the skill directory at `$CODEX_HOME/skills/coding-with-files/templates/` (or `~/.codex/skills/coding-with-files/templates/`)
 - **Your coding files** (`implementation_plan.md`, `coding_progress.md`, `build_log.md`) should be created in **your project directory**
 
 | Location | What Goes There |
 |----------|-----------------|
-| Skill directory (`${CLAUDE_PLUGIN_ROOT}/`) | Templates, scripts, reference docs |
+| Skill directory (`$CODEX_HOME/skills/coding-with-files/`) | Templates, scripts, reference docs |
 | Your project directory | `implementation_plan.md`, `coding_progress.md`, `build_log.md` |
 
 ## Quick Start
@@ -211,20 +181,6 @@ AFTER 3 FAILURES: Escalate to User
 | Build failed | Read error, fix code | Need current state to fix |
 | Starting new phase | Read plan/progress | Re-orient if context stale |
 | Resuming after gap | Read all files | Recover state |
-
-## When to Use This Skill
-
-**Use for:**
-- Feature implementation (3+ file changes)
-- Bug fixes requiring investigation
-- Refactoring tasks
-- ROS node development
-- Any coding requiring build verification
-
-**Skip for:**
-- Single-line fixes
-- Quick config changes
-- Non-code tasks (research, docs only)
 
 ## Templates
 
