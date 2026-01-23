@@ -1,7 +1,7 @@
 ---
 name: coding-with-files
 version: "1.0.0"
-description: Implements agentic coding workflow with file-based planning. Creates implementation_plan.md, coding_progress.md, and build_log.md. Use when starting coding tasks, implementing features, fixing bugs, or any development work requiring >3 file changes.
+description: Implements agentic coding workflow with file-based planning. Creates implementation_plan.md, coding_progress.md, build_log.md, and implementation_audit.md. Use when starting coding tasks, implementing features, fixing bugs, or any development work requiring >3 file changes.
 user-invocable: true
 allowed-tools:
   - Read
@@ -30,7 +30,7 @@ hooks:
   Stop:
     - hooks:
         - type: command
-          command: "${CLAUDE_PLUGIN_ROOT}/scripts/verify-build.sh"
+          command: "${CLAUDE_PLUGIN_ROOT}/scripts/verify-build.sh && ${CLAUDE_PLUGIN_ROOT}/scripts/verify-audit.sh"
 ---
 
 # Coding with Files
@@ -42,12 +42,12 @@ Work like a professional developer: Use persistent markdown files as your "worki
 When using this skill:
 
 - **Templates** are stored in the skill directory at `${CLAUDE_PLUGIN_ROOT}/templates/`
-- **Your coding files** (`implementation_plan.md`, `coding_progress.md`, `build_log.md`) should be created in **your project directory**
+- **Your coding files** (`implementation_plan.md`, `coding_progress.md`, `build_log.md`, `implementation_audit.md`) should be created in **your project directory**
 
 | Location | What Goes There |
 |----------|-----------------|
 | Skill directory (`${CLAUDE_PLUGIN_ROOT}/`) | Templates, scripts, reference docs |
-| Your project directory | `implementation_plan.md`, `coding_progress.md`, `build_log.md` |
+| Your project directory | `implementation_plan.md`, `coding_progress.md`, `build_log.md`, `implementation_audit.md` |
 
 ## Quick Start
 
@@ -56,8 +56,10 @@ Before ANY coding task:
 1. **Create `implementation_plan.md`** in your project — Use [templates/implementation_plan.md](templates/implementation_plan.md)
 2. **Create `coding_progress.md`** in your project — Use [templates/coding_progress.md](templates/coding_progress.md)
 3. **Create `build_log.md`** in your project — Use [templates/build_log.md](templates/build_log.md)
-4. **Re-read plan before making changes** — Refreshes goals in attention window
-5. **Build and verify after each change** — Never consider code "done" until it compiles
+4. **Create `implementation_audit.md`** in your project — Use [templates/implementation_audit.md](templates/implementation_audit.md)
+5. **Re-read plan before making changes** — Refreshes goals in attention window
+6. **Build and verify after each change** — Never consider code "done" until it compiles
+7. **Run auditor at the end** — Produce an independent implementation audit
 
 ## The Agentic SDLC Loop
 
@@ -78,6 +80,7 @@ Filesystem = Disk (persistent, unlimited)
 | **4. Documentation** | Check/Update `README.md` | Does it describe inputs/outputs/launch? |
 | **5. Build** | **Run build command** | Did the build pass? |
 | **6. Verification** | Static analysis + tests + dry run | Did I break the system? |
+| **7. Audit** | Run auditor subagent | Does implementation match plan and evidence? |
 
 ## File Purposes
 
@@ -86,6 +89,7 @@ Filesystem = Disk (persistent, unlimited)
 | `implementation_plan.md` | Goals, file changes, decisions | Before starting, after each phase |
 | `coding_progress.md` | Checklist, current step, phases | As you complete each task |
 | `build_log.md` | Build output, errors, fixes | After every build attempt |
+| `implementation_audit.md` | Independent audit vs plan/progress/build | After implementation and verification |
 
 ## Critical Rules
 
@@ -121,6 +125,9 @@ Every error goes in `build_log.md`. This prevents repetition.
 
 ### 6. Self-Correction
 If a build fails, **fix it yourself**. Do not ask the user to fix compile errors you created.
+
+### 7. Mandatory Audit
+Run the auditor subagent at the end and produce `implementation_audit.md` before completing the task.
 
 ## The Build-Verify Loop
 
@@ -233,6 +240,7 @@ Copy these templates to your project directory:
 - [templates/implementation_plan.md](templates/implementation_plan.md) — Goals and file changes
 - [templates/coding_progress.md](templates/coding_progress.md) — Task checklist
 - [templates/build_log.md](templates/build_log.md) — Build output tracking
+- [templates/implementation_audit.md](templates/implementation_audit.md) — Independent audit output
 
 ## Scripts
 
@@ -240,6 +248,7 @@ Helper scripts for automation:
 
 - `scripts/init-session.sh` — Initialize all planning files
 - `scripts/verify-build.sh` — Check if build passes before stopping
+- `scripts/verify-audit.sh` — Check if audit is present and approved
 
 ## Anti-Patterns
 

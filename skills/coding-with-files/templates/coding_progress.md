@@ -53,7 +53,15 @@
 - [ ] **Runtime Check**: Run `timeout 10s roslaunch <pkg> <file>`
 - [ ] **Test Check**: Run `catkin test <package_name>`
 
-### 5. Finalization
+### 5. Audit (Mandatory)
+<!--
+  WHAT: Independent audit against plan, progress, and build log.
+  WHY: Ensures implementation matches intent and evidence.
+-->
+- [ ] Run auditor subagent to produce `implementation_audit.md`
+- [ ] Review audit outcome and address any gaps
+
+### 6. Finalization
 <!--
   WHAT: Final cleanup and handoff.
   WHY: Ensure no loose ends before marking complete.

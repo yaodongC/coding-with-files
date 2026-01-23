@@ -20,14 +20,15 @@ Claude Code (and most AI agents) suffer from:
 - **Repeated mistakes** — Build errors not tracked, same fixes attempted multiple times
 - **Context stuffing** — Everything crammed into context instead of stored
 
-## The Solution: 3-File Pattern + Build Verification
+## The Solution: 4-File Pattern + Build Verification
 
-For every coding task, create THREE files:
+For every coding task, create FOUR files:
 
 ```
-implementation_plan.md  → Goals, file changes, decisions
-coding_progress.md      → Task checklist, current phase
-build_log.md            → Build attempts, errors, fixes
+implementation_plan.md   → Goals, file changes, decisions
+coding_progress.md       → Task checklist, current phase
+build_log.md             → Build attempts, errors, fixes
+implementation_audit.md  → Independent audit vs plan/progress/build
 ```
 
 ### The Core Principle
@@ -53,6 +54,7 @@ Plan → Code → Build → Test → (loop until done)
 | Implementation | Edit files atomically | Am I breaking existing logic? |
 | Build | Run `catkin build` | Did it compile? |
 | Verify | Run tests, dry run | Does it work? |
+| Audit | Run auditor subagent | Does implementation match plan and evidence? |
 
 ## Usage
 
@@ -62,7 +64,8 @@ Once installed, Claude will automatically:
 2. **Re-read plan** before editing files (via PreToolUse hook)
 3. **Remind you** to update progress after file writes (via PostToolUse hook)
 4. **Verify build** before stopping (via Stop hook)
-5. **Log all errors** for future reference
+5. **Verify audit** before stopping (via Stop hook)
+6. **Log all errors** for future reference
 
 Or invoke manually with `/coding-with-files`.
 
@@ -73,6 +76,7 @@ Or invoke manually with `/coding-with-files`.
 3. **Read Before Edit** — Always read a file before modifying it
 4. **Build After Every Change** — Code isn't done until it compiles
 5. **Self-Correct** — Fix your own compile errors, don't ask the user
+6. **Run Auditor** — Produce `implementation_audit.md` before completion
 
 ## File Structure
 
@@ -86,10 +90,12 @@ coding-with-files/
 │       ├── templates/       # File templates
 │       │   ├── implementation_plan.md
 │       │   ├── coding_progress.md
-│       │   └── build_log.md
+│       │   ├── build_log.md
+│       │   └── implementation_audit.md
 │       └── scripts/         # Helper scripts
 │           ├── init-session.sh
-│           └── verify-build.sh
+│           ├── verify-build.sh
+│           └── verify-audit.sh
 └── README.md
 ```
 
@@ -100,6 +106,7 @@ Copy these templates to your project directory to start:
 - **implementation_plan.md** — Goals, file changes, decisions
 - **coding_progress.md** — Task checklist with phases
 - **build_log.md** — Build output and error tracking
+- **implementation_audit.md** — Independent audit output
 
 ## The 3-Strike Error Protocol
 

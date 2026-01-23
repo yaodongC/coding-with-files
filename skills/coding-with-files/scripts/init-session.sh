@@ -6,6 +6,7 @@
 #   - implementation_plan.md - Goals and file changes
 #   - coding_progress.md - Task checklist
 #   - build_log.md - Build output tracking
+#   - implementation_audit.md - Independent audit output
 
 set -e
 
@@ -100,7 +101,11 @@ if [ ! -f "coding_progress.md" ]; then
 - [ ] **Runtime Check**: Run \`timeout 10s roslaunch <pkg> <file>\`
 - [ ] **Test Check**: Run \`catkin test <package_name>\`
 
-### 5. Finalization
+### 5. Audit (Mandatory)
+- [ ] Run auditor subagent to produce `implementation_audit.md`
+- [ ] Review audit outcome and address any gaps
+
+### 6. Finalization
 - [ ] Commit README.md updates
 - [ ] Notify User of completion
 
@@ -165,11 +170,65 @@ else
     echo "  build_log.md already exists, skipping"
 fi
 
+# Create implementation_audit.md if it doesn't exist
+if [ ! -f "implementation_audit.md" ]; then
+    cat > implementation_audit.md << EOF
+# Implementation Audit - $FEATURE_NAME
+
+## Audit Scope
+- **Target Change**: $FEATURE_NAME
+- **Repo / Branch**: [name / branch]
+- **Commit / PR**: [sha / link]
+- **Auditor**: [agent or person]
+- **Audit Date**: [YYYY-MM-DD]
+
+## Inputs Reviewed
+- implementation_plan.md
+- coding_progress.md
+- build_log.md
+
+## Audit Summary
+- **Plan Alignment**: [PASS / PARTIAL / FAIL]
+- **Progress Consistency**: [PASS / PARTIAL / FAIL]
+- **Build Verification**: [PASS / PARTIAL / FAIL]
+- **Overall Status**: [APPROVE / NEEDS CHANGES]
+
+## Plan vs Implementation
+| Planned Change | Implemented? | Evidence (file/line or commit) | Notes |
+|---------------|--------------|-------------------------------|-------|
+| [Change 1] | [Yes/No/Partial] | [path:line] | |
+
+## Progress Checklist Validation
+| Checklist Item | Marked Done? | Verified? | Notes |
+|----------------|--------------|-----------|-------|
+| [Item 1] | [Yes/No] | [Yes/No] | |
+
+## Build & Test Evidence
+| Command | Result | Evidence (log excerpt) | Notes |
+|---------|--------|-----------------------|-------|
+| [Build command] | [PASS/FAIL] | [attempt # / excerpt] | |
+
+## Gaps and Risks
+1. [Gap or risk]
+
+## Recommendations
+1. [Recommendation]
+
+## Approval Decision
+- **Decision**: [APPROVED / NOT APPROVED]
+- **Rationale**: [Short rationale]
+EOF
+    echo "  Created implementation_audit.md"
+else
+    echo "  implementation_audit.md already exists, skipping"
+fi
+
 echo ""
 echo "Coding files initialized!"
-echo "Files: implementation_plan.md, coding_progress.md, build_log.md"
+echo "Files: implementation_plan.md, coding_progress.md, build_log.md, implementation_audit.md"
 echo ""
 echo "Next steps:"
 echo "  1. Fill in implementation_plan.md with your goals"
 echo "  2. Update coding_progress.md checklist as you work"
 echo "  3. Log all builds in build_log.md"
+echo "  4. Run auditor to fill implementation_audit.md"
